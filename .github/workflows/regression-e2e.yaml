@@ -42,7 +42,7 @@ concurrency:
 
 jobs:
   select_regression_jobs:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     outputs:
       dashboard: ${{ steps.select.outputs.dashboard }}
       gateway: ${{ steps.select.outputs.gateway }}
@@ -158,7 +158,7 @@ jobs:
     if: >-
       github.repository == 'NVIDIA/NemoClaw' &&
       needs.select_regression_jobs.outputs.gateway == 'true'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 20
     steps:
       - name: Checkout
@@ -197,7 +197,7 @@ jobs:
     if: >-
       github.repository == 'NVIDIA/NemoClaw' &&
       needs.select_regression_jobs.outputs.docker_unreachable_gateway_start == 'true'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 15
     steps:
       - name: Checkout
@@ -234,7 +234,7 @@ jobs:
     if: >-
       github.repository == 'NVIDIA/NemoClaw' &&
       needs.select_regression_jobs.outputs.openshell_version_pin == 'true'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 15
     steps:
       - name: Checkout
@@ -263,7 +263,7 @@ jobs:
     if: >-
       github.repository == 'NVIDIA/NemoClaw' &&
       needs.select_regression_jobs.outputs.onboard_inference_smoke == 'true'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 15
     steps:
       - name: Checkout
@@ -308,7 +308,7 @@ jobs:
     if: >-
       github.repository == 'NVIDIA/NemoClaw' &&
       needs.select_regression_jobs.outputs.strict_tool_call_probe == 'true'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: read
     timeout-minutes: 15
@@ -347,7 +347,7 @@ jobs:
     if: >-
       github.repository == 'NVIDIA/NemoClaw' &&
       needs.select_regression_jobs.outputs.gateway_drift_preflight == 'true'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 15
     steps:
       - name: Checkout
@@ -373,7 +373,7 @@ jobs:
     if: >-
       github.repository == 'NVIDIA/NemoClaw' &&
       needs.select_regression_jobs.outputs.model_router_provider_routed_inference == 'true'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 45
     steps:
       - name: Checkout
@@ -407,7 +407,7 @@ jobs:
     if: >-
       github.repository == 'NVIDIA/NemoClaw' &&
       needs.select_regression_jobs.outputs.openclaw_plugin_runtime_exdev == 'true'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 45
     steps:
       - name: Checkout
