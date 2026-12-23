@@ -61,7 +61,7 @@ jobs:
   advise:
     name: E2E recommendation
     if: ${{ github.repository == 'NVIDIA/NemoClaw' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == 'NVIDIA/NemoClaw') }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 20
     env:
       # Pin the Pi SDK to a known-good version. Updates should go through

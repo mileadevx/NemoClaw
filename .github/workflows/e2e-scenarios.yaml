@@ -29,7 +29,7 @@ concurrency:
 
 jobs:
   resolve-runner:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     outputs:
       runner: ${{ steps.pick.outputs.runner }}
     steps:
