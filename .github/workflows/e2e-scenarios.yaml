@@ -29,7 +29,7 @@ concurrency:
 
 jobs:
   resolve-runner:
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     outputs:
       runner: ${{ steps.pick.outputs.runner }}
     steps:

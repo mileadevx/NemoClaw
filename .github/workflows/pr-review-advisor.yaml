@@ -52,7 +52,7 @@ jobs:
   review:
     name: PR review advisor
     if: ${{ github.repository == 'NVIDIA/NemoClaw' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == 'NVIDIA/NemoClaw') }}
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 40
     env:
       # Pin the Pi SDK to a known-good version. Updates should go through

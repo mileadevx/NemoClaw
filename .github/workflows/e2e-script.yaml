@@ -91,7 +91,7 @@ permissions:
 
 jobs:
   run:
-    runs-on: ${{ inputs.runner }}
+    runs-on: ${{ inputs.runner == 'ubuntu-latest' && vars.CI_LINUX_RUNNER || inputs.runner }}
     timeout-minutes: ${{ inputs.timeout_minutes }}
     steps:
       - name: Checkout target ref

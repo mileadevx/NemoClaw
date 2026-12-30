@@ -24,7 +24,7 @@ concurrency:
 
 jobs:
   generate-matrix:
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     outputs:
       matrix: ${{ steps.emit.outputs.matrix }}
     steps:
